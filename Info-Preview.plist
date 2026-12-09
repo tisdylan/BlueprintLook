@@ -8,14 +8,14 @@
     <key>CFBundleDisplayName</key><string>Blueprint Look Preview</string>
     <key>CFBundlePackageType</key><string>XPC!</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleShortVersionString</key><string>1.0.4</string>
-    <key>CFBundleVersion</key><string>5</string>
+    <key>CFBundleShortVersionString</key><string>1.0.5</string>
+    <key>CFBundleVersion</key><string>6</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>NSExtension</key><dict>
         <key>NSExtensionPointIdentifier</key><string>com.apple.quicklook.preview</string>
         <key>NSExtensionPrincipalClass</key><string>BlueprintLookPreviewController</string>
         <key>NSExtensionAttributes</key><dict>
-            <key>QLSupportedContentTypes</key><array><string>fi.dy.masa.litematic</string><string>com.moulberry.axiom.blueprint</string><string>org.spongepowered.schematic</string></array>
+            <key>QLSupportedContentTypes</key><array><string>fi.dy.masa.litematic</string><string>com.moulberry.axiom.blueprint</string><string>org.spongepowered.schematic</string><string>org.mcedit.schematic</string></array>
             <key>QLIsDataBasedPreview</key><false/>
             <key>QLSupportsSearchableItems</key><false/>
         </dict>

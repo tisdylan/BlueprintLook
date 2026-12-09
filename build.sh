@@ -10,12 +10,16 @@ trap 'rm -rf "$temporary"' EXIT
 bundle="$temporary/Blueprint Look.app"
 preview="$bundle/Contents/PlugIns/BlueprintPreview.appex"
 thumbnail="$bundle/Contents/PlugIns/BlueprintThumbnail.appex"
-for target in "$bundle" "$preview" "$thumbnail"; do mkdir -p "$target/Contents/MacOS"; done
+for target in "$bundle" "$preview" "$thumbnail"; do
+    mkdir -p "$target/Contents/MacOS" "$target/Contents/Resources"
+    cp "$source_dir/LegacyBlockStates.json" "$source_dir/LICENSE" "$target/Contents/Resources/"
+done
 cp "$source_dir/Info-App.plist" "$bundle/Contents/Info.plist"
 cp "$source_dir/Info-Preview.plist" "$preview/Contents/Info.plist"
 cp "$source_dir/Info-Thumbnail.plist" "$thumbnail/Contents/Info.plist"
 
-core=("$source_dir/BinaryNBT.swift" "$source_dir/Blueprint.swift" "$source_dir/SpongeSchematic.swift" "$source_dir/Materials.swift" "$source_dir/VoxelScene.swift")
+core=("$source_dir/BinaryNBT.swift" "$source_dir/Blueprint.swift" "$source_dir/SpongeSchematic.swift"
+      "$source_dir/LegacySchematic.swift" "$source_dir/Materials.swift" "$source_dir/VoxelScene.swift")
 compile() {
     local name="$1" packaged="$2" arch
     shift 2

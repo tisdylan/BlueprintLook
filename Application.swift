@@ -55,7 +55,8 @@ final class BlueprintApplication: NSObject, NSApplicationDelegate {
         let content = NSViewController()
         content.view = NSView(frame: NSRect(origin: .zero, size: size))
         let hint = NSTextField(wrappingLabelWithString:
-            "Select a Litematica (.litematic), Axiom (.bp), or Sponge (.schem) blueprint in Finder and press Space to preview it.")
+            "Select a .litematic, .bp, .schem, or .schematic file in Finder and press Space to preview it."
+        )
         hint.alignment = .center
         hint.font = .systemFont(ofSize: 15)
         let open = NSButton(title: "Open Blueprint…", target: self, action: #selector(chooseFile))
@@ -79,7 +80,7 @@ final class BlueprintApplication: NSObject, NSApplicationDelegate {
         panel.canChooseDirectories = false
         panel.allowedContentTypes = [
             UTType(importedAs: "fi.dy.masa.litematic"), UTType(importedAs: "com.moulberry.axiom.blueprint"),
-            UTType(importedAs: "org.spongepowered.schematic")
+            UTType(importedAs: "org.spongepowered.schematic"), UTType(importedAs: "org.mcedit.schematic")
         ]
         panel.begin { [weak self] result in
             if result == .OK, let url = panel.url { self?.display(url) }

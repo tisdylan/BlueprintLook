@@ -96,7 +96,8 @@ struct Blueprint {
         case "bp": return try AxiomFile(data).preview(filename: filename)
         case "litematic": return try litematica(data, filename: filename)
         case "schem": return try spongeSchematic(data, filename: filename)
-        default: throw ReadError.invalid("Choose a Litematica (.litematic), Axiom (.bp), or Sponge (.schem) blueprint.")
+        case "schematic": return try legacySchematic(data, filename: filename)
+        default: throw ReadError.invalid("Choose a .litematic, .bp, .schem, or .schematic blueprint.")
         }
     }
 

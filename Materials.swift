@@ -72,3 +72,25 @@ struct BlockMaterial: Hashable {
         return families.first(where: { name.contains($0.0) })?.1 ?? 0x98959e
     }
 }
+
+extension BlockMaterial {
+    init(blockState state: String) throws {
+        let invalid = ReadError.invalid("The schematic contains a malformed block state.")
+        let parts = state.split(separator: "[", maxSplits: 1, omittingEmptySubsequences: false)
+        guard let name = parts.first, !name.isEmpty, !name.contains("]") else { throw invalid }
+        var properties: [String: Tag] = [:]
+        if parts.count == 2 {
+            guard parts[1].last == "]" else { throw invalid }
+            let body = parts[1].dropLast()
+            guard !body.contains("["), !body.contains("]") else { throw invalid }
+            if !body.isEmpty {
+                for pair in body.split(separator: ",", omittingEmptySubsequences: false) {
+                    let fields = pair.split(separator: "=", omittingEmptySubsequences: false)
+                    guard fields.count == 2, !fields[0].isEmpty, !fields[1].isEmpty,
+                          properties.updateValue(.text(String(fields[1])), forKey: String(fields[0])) == nil else { throw invalid }
+                }
+            }
+        }
+        self.init(id: String(name), properties: properties)
+    }
+}
