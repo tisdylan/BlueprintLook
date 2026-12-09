@@ -1,4 +1,4 @@
-# Minecraft Blueprint Previewer
+# Blueprint Look - Minecraft Blueprint Previewer
 
 Blueprint Look lets you preview Minecraft blueprints from Litematica and Axiom in 3D directly in Finder with macOS Quick Look.
 
