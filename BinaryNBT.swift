@@ -101,7 +101,7 @@ func inflateNBT(_ compressed: Data) throws -> Data {
 }
 
 enum Tag {
-    case integer(Int), text(String), compound([String: Tag]), list([Tag]), words([UInt64]), omitted
+    case integer(Int), text(String), compound([String: Tag]), list([Tag]), words([UInt64]), bytes(Data), omitted
 
     var fields: [String: Tag]? { if case .compound(let v) = self { return v }; return nil }
     var items: [Tag]? { if case .list(let v) = self { return v }; return nil }
@@ -112,13 +112,17 @@ enum Tag {
 
 struct NBTReader {
     private var reader: BinaryReader
+    private let byteArrayKeys: Set<String>
     private var remaining = 2_000_000
     private static let skippedKeys: Set<String> = [
         "Entities", "BlockEntities", "TileEntities", "PendingBlockTicks", "PendingFluidTicks",
         "ScheduledBlockTicks", "ScheduledFluidTicks", "PreviewImageData"
     ]
 
-    init(_ data: Data) { reader = BinaryReader(data: data) }
+    init(_ data: Data, byteArrayKeys: Set<String> = []) {
+        reader = BinaryReader(data: data)
+        self.byteArrayKeys = byteArrayKeys
+    }
 
     mutating func root() throws -> [String: Tag] {
         guard try reader.number(UInt8.self) == 10 else {
@@ -128,7 +132,7 @@ struct NBTReader {
         return try payload(10, depth: 0, keep: true).fields ?? [:]
     }
 
-    private mutating func payload(_ type: UInt8, depth: Int, keep: Bool) throws -> Tag {
+    private mutating func payload(_ type: UInt8, depth: Int, keep: Bool, key: String? = nil) throws -> Tag {
         remaining -= 1
         guard depth <= 64, remaining >= 0 else { throw ReadError.limit("NBT metadata is too complex to preview.") }
         switch type {
@@ -143,6 +147,7 @@ struct NBTReader {
             let count = try reader.count()
             let width = type == 7 ? 1 : (type == 11 ? 4 : 8)
             let range = try reader.take(count * width)
+            if keep, type == 7, let key, byteArrayKeys.contains(key) { return .bytes(reader.data[range]) }
             guard keep, type == 12 else { return .omitted }
             let words = reader.data.withUnsafeBytes { raw in
                 (0..<count).map { UInt64(bigEndian: raw.loadUnaligned(fromByteOffset: range.lowerBound + $0 * 8, as: UInt64.self)) }
@@ -168,7 +173,7 @@ struct NBTReader {
                 if member == 0 { break }
                 let key = try reader.text()
                 let retain = keep && !Self.skippedKeys.contains(key)
-                let value = try payload(member, depth: depth + 1, keep: retain)
+                let value = try payload(member, depth: depth + 1, keep: retain, key: key)
                 if retain { values[key] = value }
             }
             return keep ? .compound(values) : .omitted

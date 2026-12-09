@@ -1,8 +1,8 @@
 # Blueprint Look - Minecraft Blueprint Previewer
 
-Blueprint Look lets you preview Minecraft blueprints from Litematica and Axiom in 3D directly in Finder with macOS Quick Look.
+Blueprint Look lets you preview Litematica, Axiom, and Sponge Minecraft blueprints in 3D directly in Finder with macOS Quick Look.
 
-Select a `.litematic` or `.bp` file and press **Space**. Drag to inspect the build from any angle, or switch to the top view to check its footprint. Finder also shows thumbnails as you browse a folder. Blueprint Look reads the files locally and works with Minecraft closed.
+Select a `.litematic`, `.bp`, or `.schem` file and press **Space**. Drag to inspect the build from any angle, or switch to the top view to check its footprint. Finder also shows thumbnails as you browse a folder. Blueprint Look reads the files locally and works with Minecraft closed.
 
 ![A red-and-white lighthouse with a copper roof, a keeper's cottage, and a wooden dock, rendered by Blueprint Look](examples/harbor-light.png)
 
@@ -32,8 +32,9 @@ You can also open a file from the app with **File → Open Blueprint…**. The p
 | --- | --- | --- |
 | Litematica (`.litematic`) | Combines saved regions at their original positions into a rotatable model. | Renders the 3D view. |
 | Axiom (`.bp`) | Rebuilds the model from its block sections. If decoding fails and an embedded thumbnail is readable, displays that image. | Uses the embedded thumbnail when available, otherwise renders the model. |
+| Sponge / WorldEdit (`.schem`) | Reads v1, v2, and v3 block schematics with an embedded block palette. | Renders the 3D view. |
 
-The footer shows dimensions in **X × Y × Z** order and counts each occupied position once in the decoded model. Litematica dimensions span the saved regions, including empty space. Axiom dimensions span the occupied blocks.
+The footer shows dimensions in **X × Y × Z** order and counts each occupied position once in the decoded model. Litematica and Sponge dimensions include the saved empty space. Axiom dimensions span the occupied blocks.
 
 ## Rendering and file limits
 

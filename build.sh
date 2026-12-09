@@ -15,7 +15,7 @@ cp "$source_dir/Info-App.plist" "$bundle/Contents/Info.plist"
 cp "$source_dir/Info-Preview.plist" "$preview/Contents/Info.plist"
 cp "$source_dir/Info-Thumbnail.plist" "$thumbnail/Contents/Info.plist"
 
-core=("$source_dir/BinaryNBT.swift" "$source_dir/Blueprint.swift" "$source_dir/Materials.swift" "$source_dir/VoxelScene.swift")
+core=("$source_dir/BinaryNBT.swift" "$source_dir/Blueprint.swift" "$source_dir/SpongeSchematic.swift" "$source_dir/Materials.swift" "$source_dir/VoxelScene.swift")
 compile() {
     local name="$1" packaged="$2" arch
     shift 2

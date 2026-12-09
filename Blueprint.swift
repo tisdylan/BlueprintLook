@@ -54,14 +54,17 @@ struct World {
             guard let id = entry.fields?["Name"]?.string, !id.isEmpty else {
                 throw ReadError.invalid("A palette entry is missing its Minecraft block name.")
             }
-            let material = BlockMaterial(id: id, properties: entry.fields?["Properties"]?.fields ?? [:])
-            if material.isInvisible { return nil }
-            if let index = ids[material] { return index }
-            let index = materials.count
-            ids[material] = index
-            materials.append(material)
-            return index
+            return materialID(for: BlockMaterial(id: id, properties: entry.fields?["Properties"]?.fields ?? [:]))
         }
+    }
+
+    mutating func materialID(for material: BlockMaterial) -> Int? {
+        if material.isInvisible { return nil }
+        if let index = ids[material] { return index }
+        let index = materials.count
+        ids[material] = index
+        materials.append(material)
+        return index
     }
 
     mutating func set(_ material: Int, at point: GridPoint) throws {
@@ -92,7 +95,8 @@ struct Blueprint {
         switch url.pathExtension.lowercased() {
         case "bp": return try AxiomFile(data).preview(filename: filename)
         case "litematic": return try litematica(data, filename: filename)
-        default: throw ReadError.invalid("Choose a Litematica (.litematic) or Axiom (.bp) blueprint.")
+        case "schem": return try spongeSchematic(data, filename: filename)
+        default: throw ReadError.invalid("Choose a Litematica (.litematic), Axiom (.bp), or Sponge (.schem) blueprint.")
         }
     }
 

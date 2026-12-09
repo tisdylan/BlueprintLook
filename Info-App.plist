@@ -8,8 +8,8 @@
     <key>CFBundleDisplayName</key><string>Blueprint Look</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>1.0.2</string>
-    <key>CFBundleVersion</key><string>3</string>
+    <key>CFBundleShortVersionString</key><string>1.0.3</string>
+    <key>CFBundleVersion</key><string>4</string>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>NSPrincipalClass</key><string>NSApplication</string>
     <key>CFBundleDocumentTypes</key><array>
@@ -25,6 +25,12 @@
             <key>LSHandlerRank</key><string>Alternate</string>
             <key>LSItemContentTypes</key><array><string>com.moulberry.axiom.blueprint</string></array>
         </dict>
+        <dict>
+            <key>CFBundleTypeName</key><string>Sponge Schematic</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key><array><string>org.spongepowered.schematic</string></array>
+        </dict>
     </array>
     <key>UTImportedTypeDeclarations</key><array>
         <dict>
@@ -38,6 +44,12 @@
             <key>UTTypeDescription</key><string>Axiom Blueprint</string>
             <key>UTTypeConformsTo</key><array><string>public.data</string></array>
             <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>bp</string></array></dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key><string>org.spongepowered.schematic</string>
+            <key>UTTypeDescription</key><string>Sponge Schematic</string>
+            <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+            <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>schem</string></array></dict>
         </dict>
     </array>
 </dict></plist>
